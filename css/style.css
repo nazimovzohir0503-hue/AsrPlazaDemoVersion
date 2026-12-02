@@ -1,0 +1,915 @@
+/* ASR Plaza — ranglar logotipdan olingan: to'q ko'k va oltin. Dizayn tokenlari: ranglar va shriftlarni shu yerdan o'zgartiring */
+:root{
+  --teal:#1F3350; --teal-2:#29405F; --ivory:#FBFAF6; --ink:#1B2433;
+  --red:#8A6428; --gold:#C9A268; --sand:#EFE8DA; --muted:#5A6577;
+  --head:"Playfair Display",Georgia,"Times New Roman",serif; --body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:14px; --w:1120px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--body);color:var(--ink);background:var(--ivory);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2{font-family:var(--head);font-weight:700;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:1rem}
+
+/* tugmalar */
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:999px;font-weight:800;font-size:.95rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--gold);color:var(--teal)}
+.btn-gold{background:var(--gold);color:var(--teal)}
+.btn-line{border-color:rgba(255,255,255,.5);color:#fff}
+
+/* yuqori panel */
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:1rem;padding:.7rem clamp(1rem,4vw,2.5rem);background:var(--teal);color:#fff}
+.logo{display:flex;align-items:center;gap:.7rem;font-family:var(--head);font-weight:700;text-decoration:none;margin-right:auto;font-size:1.3rem}
+.logo img{width:46px;height:46px;border-radius:50%;display:block}
+.links{display:flex;gap:1.4rem}
+.links a{text-decoration:none;font-weight:600;opacity:.85}
+.links a:hover{opacity:1;color:var(--gold)}
+.lang{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:#fff;padding:.35rem .7rem;font:700 .8rem var(--body);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:var(--teal)}
+
+/* hero */
+.hero{background:var(--teal);color:#fff;display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;align-items:end;padding:clamp(2rem,6vw,4.5rem) clamp(1rem,4vw,2.5rem) 0;overflow:hidden}
+.hero-text{max-width:560px;padding-bottom:clamp(2rem,6vw,4.5rem)}
+.hero h1{font-size:clamp(2.1rem,5.6vw,3.9rem);margin:1rem 0}
+.hero p{font-size:1.1rem;opacity:.88;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.badge{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.9rem;background:rgba(255,255,255,.1);padding:.35rem .9rem;border-radius:999px}
+.badge::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:#4ADE80}
+.badge.off::before{background:var(--red)}
+.arches{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.4rem,1.2vw,.9rem);align-items:end}
+.arch{display:flex;align-items:flex-end;justify-content:center;text-align:center;text-decoration:none;color:#fff;font:700 clamp(.85rem,1.6vw,1.15rem) var(--head);padding:0 .3rem 1.1rem;border-radius:999px 999px 0 0;transition:transform .25s}
+.arch:nth-child(1){height:clamp(220px,34vw,400px);background:var(--gold);color:var(--teal)}
+.arch:nth-child(2){height:clamp(190px,29vw,340px);background:var(--red)}
+.arch:nth-child(3){height:clamp(240px,37vw,430px);background:var(--teal-2);box-shadow:inset 0 0 0 2px var(--gold)}
+.arch:nth-child(4){height:clamp(200px,31vw,360px);background:var(--sand);color:var(--teal)}
+.arch:hover{transform:translateY(-8px)}
+
+/* bo'limlar */
+.sec{max-width:var(--w);margin:0 auto;padding:clamp(3rem,7vw,5.5rem) clamp(1rem,4vw,2.5rem)}
+.lead{font-size:1.2rem;max-width:60ch;color:var(--muted)}
+.facts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.2rem;border-top:2px solid var(--ink);padding-top:1.4rem}
+.facts b{display:block;font-family:var(--head);font-size:1rem;margin-bottom:.3rem}
+.facts span{color:var(--muted)}
+
+/* menyu */
+.menu{max-width:none;background:var(--sand)}
+.menu>*{max-width:calc(var(--w) - 5rem);margin-inline:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+.tab{border:2px solid var(--teal);background:none;color:var(--teal);padding:.5rem 1.1rem;border-radius:999px;font:800 .95rem var(--body);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--teal);color:#fff}
+.dishes{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem 3rem}
+.dish{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;padding-bottom:1rem;border-bottom:1px dashed rgba(31,51,80,.3)}
+.dish b{font-size:1.1rem}
+.dish span{grid-column:1;color:var(--muted);font-size:.95rem}
+.dish em{grid-row:1/3;grid-column:2;font:700 1rem var(--head);font-style:normal;color:var(--red);align-self:center;white-space:nowrap}
+
+/* manzil */
+.visit{display:grid;grid-template-columns:1fr 1.2fr;gap:2.5rem;align-items:stretch}
+dl{display:grid;gap:1.1rem}
+dt{font-weight:800;color:var(--red)}
+dd{margin:0}
+dd a{text-decoration:none;font-weight:700}
+#map{width:100%;min-height:340px;border:0;border-radius:var(--r);background:var(--sand)}
+
+/* bron */
+.book{max-width:none;background:var(--teal);color:#fff}
+.book>*{max-width:640px;margin-inline:auto}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:grid;gap:.35rem;font-weight:700;font-size:.9rem}
+input{padding:.75rem .9rem;border-radius:10px;border:2px solid transparent;font:inherit;background:#fff;color:var(--ink)}
+input:invalid.touched{border-color:var(--red)}
+form .btn,.note{grid-column:1/-1}
+.note{min-height:1.4em;font-weight:600;color:var(--gold)}
+
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:1.4rem clamp(1rem,4vw,2.5rem);background:#15233A;color:#c9d3e0;font-size:.9rem}
+.foot a{color:#fff}
+
+@media (max-width:820px){
+  .links{display:none}
+  .hero,.visit{grid-template-columns:1fr}
+  .facts,.dishes,form{grid-template-columns:1fr}
+  .top .btn{display:none}
+  .menu>*{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ASR Plaza haqida — bo'lim oralig'ini ixchamlashtirish */
+#about {
+  padding-top: clamp(2rem, 4vw, 3rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+#about h2 {
+  margin-bottom: 0.65rem;
+}
+
+#about .lead {
+  line-height: 1.65;
+}
+
+#about .facts {
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  gap: 1.5rem;
+}
+
+/* Bron yuborilayotganda tugma holati */
+.btn[disabled]{opacity:.6;cursor:wait;transform:none}
+
+/* Bot tuzog'i: odamga ko'rinmaydi (display:none emas, botlar uni aniqlab oladi) */
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+
+/* Yo'l ko'rsatish tugmalari (manzil bo'limi) */
+.route{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.btn-out{border-color:var(--teal);color:var(--teal);background:none}
+.btn-out:hover{background:var(--teal);color:#fff}
+/* Menyu grid */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.menu-card {
+  position: relative;
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 4/3;
+  width: 100%;
+  padding: 0;
+  background: #111;
+}
+.menu-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+  display: block;
+}
+.menu-card:hover img { transform: scale(1.06); }
+.menu-card span {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: .8rem 1rem;
+  background: linear-gradient(to top, rgba(0,0,0,.75), transparent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: center;
+}
+.tab-back {
+  font-weight: 700;
+  opacity: .7;
+}
+@media (max-width: 820px) {
+  .menu-grid { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+}
+@media (max-width: 480px) {
+  .menu-grid { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+  .menu-card span { font-size: .85rem; }
+}
+.brd-link {
+  color: var(--gold);
+  font-weight: 700;
+  text-decoration: underline;
+  font-size: 1rem;
+}
+/* ===== FOOTER: HAMMASI BITTA QATORDA ===== */
+.foot {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 1rem !important;
+  padding: 2.5rem 1rem !important;
+  background: #0f172a !important;
+  text-align: center !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Mualliflik huquqi matni */
+.foot > span:first-child {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* Tugmalar qatori — pastga tushib ketmaydi (nowrap) */
+#footContact {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important; /* Qatordan pastga tushishni taqiqlaydi */
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.75rem !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  font-size: 0 !important; /* HTML dagi oraliq nuqtalarni yashiradi */
+}
+
+/* Dumaloq kapsula tugmalar */
+#footContact a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0.6rem 1.2rem !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  white-space: nowrap !important; /* Matn sinib pastga tushmaydi */
+  flex-shrink: 0 !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+  transition: all 0.2s ease !important;
+}
+
+#footContact a:hover {
+  background: var(--gold, #c9a268) !important;
+  color: #10131c !important;
+  border-color: var(--gold, #c9a268) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Telefon ekranida ham bitta qatorga to'liq sig'ishi uchun */
+@media (max-width: 600px) {
+  .foot {
+    padding: 2rem 0.6rem 5.5rem 0.6rem !important;
+    gap: 0.8rem !important;
+  }
+
+  #footContact {
+    gap: 0.4rem !important;
+  }
+
+  #footContact a {
+    font-size: 0.82rem !important;
+    padding: 0.5rem 0.75rem !important;
+  }
+}
+/* ===== MEHMONXONA VA BASSEYN SAHIFA USLUBLARI (PREMIUM) ===== */
+.facility-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.fac-card {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(31, 51, 80, 0.08);
+  border: 1px solid rgba(201, 162, 104, 0.25);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fac-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(31, 51, 80, 0.14);
+}
+
+.fac-img-wrap {
+  width: 100%;
+  height: 240px;
+  position: relative;
+  background: var(--teal);
+}
+
+.fac-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fac-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(31, 51, 80, 0.88);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  backdrop-filter: blur(4px);
+}
+
+.fac-body {
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.fac-body h3 {
+  font-size: 1.55rem;
+  color: var(--teal);
+  margin-bottom: 0.3rem;
+}
+
+.fac-sub {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+}
+
+.fac-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.6rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fac-features li {
+  font-size: 0.93rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.fac-features li span {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.fac-bot {
+  margin-top: auto;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(31, 51, 80, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fac-price {
+  font-weight: 800;
+  color: var(--gold);
+  font-size: 1.15rem;
+}
+
+.fac-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.fac-actions .btn {
+  flex: 1;
+  text-align: center;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+/* Mehmonxona qoidalari (Rules) */
+.hotel-info-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.4rem;
+  background: rgba(31, 51, 80, 0.04);
+  padding: 2.2rem;
+  border-radius: 20px;
+  border: 1px solid rgba(201, 162, 104, 0.3);
+  margin-top: 2rem;
+}
+
+.rule-card {
+  background: #ffffff;
+  padding: 1.4rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.rule-card h4 {
+  font-family: var(--head);
+  font-size: 1.1rem;
+  color: var(--teal);
+  margin-bottom: 0.5rem;
+}
+
+.rule-card p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Yopiq Basseyn maxsus qutisi */
+.pool-hero-box {
+  background: var(--teal-2);
+  border: 2px solid var(--gold);
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  color: #ffffff;
+  max-width: 680px;
+  margin: 2rem auto;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.pool-rate-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--teal);
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pool-hero-box h3 {
+  font-size: 2.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.pool-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.pool-price-row .big-sum {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--gold);
+  font-family: var(--head);
+}
+
+.pool-price-row .unit {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.pool-extra-info {
+  font-size: 1.05rem;
+  color: var(--sand);
+  margin-bottom: 2rem;
+}
+
+.pool-perks {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 2.2rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.pool-perks li {
+  font-size: 0.98rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pool-perks li span {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.pool-contacts {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.pool-contacts .btn {
+  padding: 0.85rem 1.8rem;
+  font-size: 1rem;
+}
+
+/* Telefon ekrani uchun optimizatsiya */
+@media (max-width: 640px) {
+  .facility-grid {
+    grid-template-columns: 1fr;
+  }
+  .hotel-info-box {
+    padding: 1.4rem;
+    grid-template-columns: 1fr;
+  }
+  .pool-hero-box {
+    padding: 2rem 1.2rem;
+  }
+  .pool-price-row .big-sum {
+    font-size: 2.2rem;
+  }
+  .pool-contacts .btn {
+    width: 100%;
+  }
+  .fac-actions {
+    flex-direction: column;
+  }
+}
+/* Bron formasi tagidagi cho'ziq tepaga chiqish tugmasi */
+.to-top-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 1.2rem auto 1.5rem auto;
+  width: 100%;
+}
+
+.static-top-btn {
+  background: var(--gold, #c69c59);
+  color: #10131c;
+  border: none;
+  border-radius: 25px;
+  width: 140px;            /* Eniga cho'ziqroq o'lcham */
+  height: 44px;           /* Balandligi qulay bosiladigan */
+  font-size: 1.2rem;      /* Strelka aniq va ko'rinarli */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.static-top-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.static-top-btn:active {
+  transform: translateY(0);
+}
+/* ===== BASSEYN BENTO GALEREYASI ===== */
+.pool-gallery-section {
+  padding: 3rem 0 5rem 0;
+}
+
+.bento-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 220px;
+  gap: 15px;
+  width: 100%;
+}
+
+.bento-item {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.bento-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* Kursor borganda rasmni kattalashtirish */
+.bento-item:hover img {
+  transform: scale(1.08);
+}
+
+/* Rasm ustidagi qorayuvchi fon va yozuv */
+.bento-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(16, 19, 28, 0.8) 0%, transparent 60%);
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.bento-item:hover .bento-overlay {
+  opacity: 1;
+}
+
+.bento-overlay span {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  transform: translateY(10px);
+  transition: transform 0.3s ease;
+}
+
+.bento-item:hover .bento-overlay span {
+  transform: translateY(0);
+}
+
+/* Rasmlarning vertikal va gorizontal shakliga moslangan o'lchamlar */
+.bento-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 250px;
+  gap: 15px;
+  width: 100%;
+}
+
+.item-main {
+  grid-column: span 2;
+  grid-row: span 2; /* Eng katta bosh rasm */
+}
+
+.item-vertical {
+  grid-column: span 1;
+  grid-row: span 2; /* Bo'yiga uzun rasmlar (Sauna va Kirish) */
+}
+
+.item-tall {
+  grid-column: span 2;
+  grid-row: span 2; /* Oy fonli rasm (Katta qilib ko'rsatamiz) */
+}
+
+.item-wide {
+  grid-column: span 2;
+  grid-row: span 2; /* Ikkinchi gorizontal basseyn */
+}
+
+/* Mobil uchun moslashuv */
+@media (max-width: 992px) {
+  .bento-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .item-main, .item-vertical, .item-tall, .item-wide {
+    grid-column: span 2;
+    grid-row: span 1; /* Telefonda hammasi ketma-ket chiroyli turadi */
+  }
+}
+/* ===== BASSEYN ORQA FON VIDEOSI ===== */
+.pool-bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Videoni qiyshaytirmasdan butun ekranga yoyadi */
+  z-index: 0;
+}
+
+.pool-bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(16, 19, 28, 0.55); /* Hashamatli qorong'u effekt */
+  z-index: 1;
+}
+
+/* Telefonlar uchun matnlarni biroz moslash */
+@media (max-width: 768px) {
+  #pool h2 { font-size: 2rem !important; }
+}
+/* ===== KARTAGA PREMIUM SHISHA EFFEKTI (GLASSMORPHISM) ===== */
+.pool-hero-box {
+  background: rgba(16, 19, 28, 0.35) !important; /* Karta endi yarim shaffof */
+  backdrop-filter: blur(15px); /* Orqadagi videoni shishadek xiralashtiradi */
+  -webkit-backdrop-filter: blur(15px); /* iPhone'lar uchun */
+  border: 1px solid rgba(255, 255, 255, 0.1) !important; /* Juda yupqa va nafis chekka ramka */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4) !important; /* Chuqur soya */
+}
+/* ===== 1. TUGMALAR UCHUN "YURAK URISHI" (PULSE) VA YALTIRASH EFFEKTI ===== */
+.btn-gold {
+  animation: pulse-gold 2s infinite;
+  position: relative;
+  overflow: hidden;
+}
+@keyframes pulse-gold {
+  0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.6); }
+  70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+/* Tugma ustidan yorug'lik o'tishi */
+.btn-gold::after {
+  content: ''; position: absolute; top: -50%; left: -60%;
+  width: 20%; height: 200%; background: rgba(255,255,255,0.3);
+  transform: rotate(45deg); transition: all 0.5s ease;
+}
+.btn-gold:hover::after { left: 120%; }
+
+/* ===== 2. LIGHTBOX (RASMNI TO'LIQ EKRANDA OCHISH) ===== */
+.lightbox {
+  display: none; position: fixed; z-index: 9999;
+  padding-top: 80px; left: 0; top: 0; width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.lightbox-content {
+  margin: auto; display: block; max-width: 90%; max-height: 80vh;
+  border-radius: 12px; animation: zoomIn 0.3s;
+}
+.lightbox-close {
+  position: absolute; top: 30px; right: 40px; color: #fff;
+  font-size: 45px; font-weight: bold; cursor: pointer; transition: 0.3s;
+}
+.lightbox-close:hover { color: var(--gold); }
+@keyframes zoomIn { from {transform:scale(0.8); opacity:0} to {transform:scale(1); opacity:1} }
+
+/* ===== 3. SKELETON LOADING (YUKLANISH KUTISH EFFEKTI) ===== */
+.skeleton-box {
+  background: rgba(255,255,255,0.05); border-radius: 16px;
+  padding: 2.5rem; width: 100%; max-width: 500px; margin: 0 auto;
+  animation: pulse-bg 1.5s infinite; border: 1px solid rgba(255,255,255,0.1);
+}
+.skel-title { height: 35px; background: rgba(255,255,255,0.1); border-radius: 8px; margin: 0 auto 20px auto; width: 60%; }
+.skel-price { height: 60px; background: rgba(255,255,255,0.1); border-radius: 8px; margin: 0 auto 30px auto; width: 50%; }
+.skel-line { height: 20px; background: rgba(255,255,255,0.1); border-radius: 8px; margin: 0 auto 15px auto; width: 80%; }
+.skel-btn { height: 50px; background: rgba(212, 175, 55, 0.3); border-radius: 30px; margin: 20px auto 0 auto; width: 70%; }
+@keyframes pulse-bg { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
+/* ===== 4. SCROLL ANIMATSIYASI (RASMLAR QALQIB CHIQISHI) ===== */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(60px); /* Boshida 60px pastda turadi */
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal-item.active {
+  opacity: 1;
+  transform: translateY(0); /* O'z joyiga suzib chiqadi */
+}
+/* Ketma-ket (kaskad) chiqishi uchun har bir rasmga kechikish (delay) beramiz */
+.bento-item:nth-child(1).reveal-item { transition-delay: 0.1s; }
+.bento-item:nth-child(2).reveal-item { transition-delay: 0.2s; }
+.bento-item:nth-child(3).reveal-item { transition-delay: 0.3s; }
+.bento-item:nth-child(4).reveal-item { transition-delay: 0.4s; }
+.bento-item:nth-child(5).reveal-item { transition-delay: 0.5s; }
+/* ===== BASSEYN FOOTER ALOQA TUGMALARI (RESTORANNIKI KABI) ===== */
+.pool-contacts {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pool-contacts a {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 6px 14px;
+  border-radius: 20px;
+  color: #fff;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+.pool-contacts a:hover {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+/* ===== 4. SCROLL ANIMATSIYASI (RASMLAR QALQIB CHIQISHI) ===== */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(60px); /* Boshida 60px pastda turadi */
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal-item.active {
+  opacity: 1;
+  transform: translateY(0); /* O'z joyiga suzib chiqadi */
+}
+/* Ketma-ket (kaskad) chiqishi uchun har bir rasmga kechikish (delay) beramiz */
+.bento-item:nth-child(1).reveal-item { transition-delay: 0.1s; }
+.bento-item:nth-child(2).reveal-item { transition-delay: 0.2s; }
+.bento-item:nth-child(3).reveal-item { transition-delay: 0.3s; }
+.bento-item:nth-child(4).reveal-item { transition-delay: 0.4s; }
+.bento-item:nth-child(5).reveal-item { transition-delay: 0.5s; }
+/* ===== BASSEYN BLOKI: IXCHAM VA SHAFFAF GLASSMORPHISM DIZAYNI ===== */
+
+/* Basseyn bo'limining asosiy qutisi (Orqadagi video to'liq ko'rinishi uchun) */
+.pool-hero-box {
+  background: rgba(16, 19, 28, 0.22) !important; /* Fon shaffofligi yanada kamaytirildi (video ochiq ko'rinadi) */
+  backdrop-filter: blur(10px);                  /* Shishani xiralashtirish effekti */
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15) !important; /* Yupqa nafis tilla/oq ramka */
+  border-radius: 20px;
+  padding: 2.2rem 1.5rem;                        /* Ichki bo'shliqlar ixchamlashtirildi */
+  color: #ffffff;
+  max-width: 580px;                              /* Karta eni biroz toraytirilib, minimalist qilindi */
+  margin: 2rem auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);   /* Chuqur va yengil soya */
+}
+
+/* Yuqori kichik badge (Yopiq basseyn) */
+.pool-rate-badge {
+  display: inline-block;
+  background: rgba(201, 162, 104, 0.2);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Sarlavha (Ixchamroq va nafis) */
+.pool-hero-box h3 {
+  font-size: 1.8rem !important;
+  margin-bottom: 0.8rem;
+  letter-spacing: -0.01em;
+}
+
+/* Narx qatori */
+.pool-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.pool-price-row .big-sum {
+  font-size: 2.4rem !important; /* Haddan tashqari katta bo'lmaydigan, chiroyli o'lcham */
+  font-weight: 800;
+  color: var(--gold);
+  font-family: var(--head);
+}
+
+.pool-price-row .unit {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* Qo'shimcha kishi narxi matni */
+.pool-extra-info {
+  font-size: 0.95rem;
+  color: var(--sand);
+  margin-bottom: 1.4rem;
+  opacity: 0.9;
+}
+
+/* Qulayliklar ro'yxati (Minimalist va toza) */
+.pool-perks {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 1.6rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.pool-perks li {
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.95;
+}
+
+.pool-perks li span {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+/* Aloqa tugmalari */
+.pool-contacts {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.pool-contacts .btn {
+  padding: 0.7rem 1.4rem;
+  font-size: 0.92rem;
+  background: rgba(212, 175, 55, 0.15) !important;
+  border: 1px solid var(--gold) !important;
+  color: var(--gold) !important;
+  transition: all 0.3s ease;
+}
+
+.pool-contacts .btn:hover {
+  background: var(--gold) !important;
+  color: #111 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
